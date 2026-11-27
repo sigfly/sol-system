@@ -6,7 +6,7 @@
 
 ## Get SOL
 
-Download the `sol-offline` artifact from [GitHub Actions](https://github.com/sigfly/sol-system/actions/workflows/build.yml), extract it and open `index.html` directly from the local filesystem. The standalone file is roughly 9 MiB; all textures, code and ephemeris coefficients are embedded. GitHub may require sign-in for Actions artifacts. The separately distributed `index.html` is identical to the build output.
+**[Download index.html directly](https://raw.githubusercontent.com/sigfly/sol-system/main/index.html)** and open it from the local filesystem. Alternatively download the `sol-offline` artifact from [GitHub Actions](https://github.com/sigfly/sol-system/actions/workflows/build.yml), extract it and open `index.html`. The standalone file is roughly 9 MiB; all textures, code and ephemeris coefficients are embedded. GitHub may require sign-in for Actions artifacts. The repository's root `index.html` is the tested standalone build; the editable source is under `src/`.
 
 ## Explore
 
