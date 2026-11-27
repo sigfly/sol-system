@@ -1,0 +1,20 @@
+{
+  "name": "sol-system",
+  "version": "1.0.0",
+  "description": "Standalone scientifically grounded 3D solar system explorer",
+  "scripts": {
+    "test": "node --test tests/astronomy.test.mjs",
+    "build": "node tools/build.mjs",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "astronomy-engine": "2.1.19",
+    "esbuild": "0.25.12",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

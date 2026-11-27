@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {bodies,position,orientation,velocity,distance,AU,MIN,MAX,clampTime} from '../src/astronomy.js';
+const reference=JSON.parse(readFileSync(new URL('horizons-reference.json',import.meta.url)));
+const limits={Mercury:5000,Venus:5000,Earth:3000,Moon:3000,Mars:5000,Jupiter:40000,Saturn:130000,Uranus:250000,Neptune:450000,Pluto:450000};
+test('50 independent JPL Horizons geometric vectors',()=>{assert.equal(reference.samples.length,50);for(const s of reference.samples){const err=distance(position(s.body,Date.parse(s.date)),s.reference)*AU;assert.ok(err<limits[s.body],`${s.body} ${s.date}: ${err} km`);assert.ok(Math.abs(err-s.errorKm)<.1);}});
+test('deterministic same-time positions, all bodies and unit north axes',()=>{const t=Date.parse('1969-07-20T20:17:00Z');for(const b of bodies){const a=position(b.name,t);position(b.name,MAX);assert.deepEqual(position(b.name,t),a);assert.ok(a.every(Number.isFinite));assert.ok(Math.abs(Math.hypot(...orientation(b.name,t).north)-1)<1e-9);assert.ok(Number.isFinite(velocity(b.name,t)));}});
+test('Moon is Earth-centred and compared to independent relative reference',()=>{for(const m of reference.samples.filter(s=>s.body==='Moon')){const e=reference.samples.find(s=>s.body==='Earth'&&s.date===m.date),t=Date.parse(m.date),p=position('Moon',t),q=position('Earth',t);const actual=p.map((x,i)=>x-q[i]),expected=m.reference.map((x,i)=>x-e.reference[i]);assert.ok(distance(actual,expected)*AU<100);assert.ok(Math.hypot(...actual)*AU>350000&&Math.hypot(...actual)*AU<410000);}});
+test('date bounds and retrograde rotation metadata',()=>{assert.equal(clampTime(MIN-1),MIN);assert.equal(clampTime(MAX+1),MAX);assert.ok(bodies.find(b=>b.name==='Venus').rotation<0);assert.ok(bodies.find(b=>b.name==='Uranus').rotation<0);});
